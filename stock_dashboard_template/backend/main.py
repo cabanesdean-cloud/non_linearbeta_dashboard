@@ -11,6 +11,7 @@ from statsmodels.robust.norms import HuberT
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel, Field, conlist
+from config import cors_allow_origins_from_env
 
 
 # ----------------------------
@@ -205,10 +206,10 @@ class AnalyzeRequest(BaseModel):
 
 app = FastAPI(title="Nonlinear Beta API", version="1.0.0")
 
-# Allow your frontend domain(s). In production, replace ["*"] with your Vercel domain.
+# Allow your frontend domain(s). Set CORS_ALLOW_ORIGINS to a comma-separated list in production.
 app.add_middleware(
     CORSMiddleware,
-    allow_origin_regex=r"^https://.*\.vercel\.app$",
+    allow_origins=cors_allow_origins_from_env(),
     allow_credentials=False,
     allow_methods=["*"],
     allow_headers=["*"],
