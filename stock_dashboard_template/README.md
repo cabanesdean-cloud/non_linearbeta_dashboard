@@ -53,7 +53,9 @@ After deploy, you’ll get a URL like: `https://your-service.onrender.com`
 Then in the UI, set **Backend URL** to your Render URL.
 
 ## 4) Lock down CORS in production
-In `backend/main.py`, replace `allow_origins=["*"]` with your frontend domain, e.g.
-```py
-allow_origins=["https://your-frontend.vercel.app"]
+Set `CORS_ALLOW_ORIGINS` on the backend to a comma-separated allowlist of frontend origins:
+```bash
+CORS_ALLOW_ORIGINS=https://your-frontend.vercel.app,https://your-site.netlify.app,https://your-user.github.io
 ```
+
+If `CORS_ALLOW_ORIGINS` is unset, the template falls back to `["*"]` so local runs and quick demos work out of the box.
